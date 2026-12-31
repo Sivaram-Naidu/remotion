@@ -111,6 +111,8 @@ const status = ({ slug }) => {
 const halt = () => { if (job?.state === "working") { job.state = "stopped"; job.track.forEach(stop); } return { ok: true }; };
 export const stopAll = halt;
 export const routes = { "/video/script": script, "/video/make": make, "/video/status": status, "/video/stop": halt, "/video/open": async ({ slug }) => { load(slug); await run("open", ["-R", video(slug)]); return { ok: true }; } };
+/** Link, size and date of a finished video, or nothing if its file is gone. */
+export const videoInfo = (slug) => { if (!existsSync(video(slug))) return {}; const s = statSync(video(slug)); return { url: `/video/${slug}.mp4?${Math.round(s.mtimeMs)}`, mb: Math.max(1, Math.round(s.size / 1e6)), made: s.mtimeMs }; };
 /** Sends the video in pieces, which Safari and seeking need. */
 export const serve = (req, res, slug) => {
   const f = video(slug); if (!existsSync(f)) return false;

@@ -22,6 +22,7 @@ button.go{background:var(--accent);border-color:var(--accent);color:#1b1405;padd
 .title{display:flex;gap:12px;align-items:center;padding:6px 0}.title input[type=radio]{accent-color:var(--accent);width:18px;height:18px;flex:none}.title .n{color:var(--dim);font-size:14px;width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
 .tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px}.tabs button{border:0;background:none;color:var(--dim);padding:8px}.tabs [aria-selected=true]{background:var(--line);color:var(--text)}
 #vid{max-width:900px;display:grid;gap:26px}video{width:100%;border-radius:10px;background:#000;display:block}progress{width:100%;height:10px;accent-color:var(--accent)}
+#lib{max-width:900px;margin-top:40px}#lib .item{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}#lib .item div{flex:1;min-width:0;overflow-wrap:anywhere}#lib a{color:inherit;text-decoration:none;border-style:solid;flex:none}
 .chap{display:grid;gap:14px}.chap h3{margin:14px 0 0;font-size:17px}.scene textarea{margin-top:4px;font-weight:400;font-size:16px;color:var(--text)}.btns{display:flex;gap:10px;flex-wrap:wrap}.btns a{text-decoration:none;color:inherit}
 @media(max-width:900px){main{grid-template-columns:1fr}form{border-right:0;border-bottom:1px solid var(--line)}#empty{margin-top:24px}}
 </style></head><body><main>
@@ -45,7 +46,8 @@ button.go{background:var(--accent);border-color:var(--accent);color:#1b1405;padd
 <section><div class="head"><h2>Title</h2><button type="button" data-copy="title">Copy title</button></div><div id="titles"></div></section>
 <section><div class="head"><h2><label for="d" style="margin:0">Description</label></h2><button type="button" data-copy="d">Copy description</button></div><textarea id="d" rows="20" maxlength="5000"></textarea></section>
 <section><div class="head"><h2><label for="tags" style="margin:0">Tags</label></h2><button type="button" data-copy="tags">Copy tags</button></div><textarea id="tags" rows="3" maxlength="500"></textarea></section>
-</div></section></main>
+</div>
+<section id="lib" hidden><h2 style="margin-bottom:12px">Finished videos</h2><div id="items"></div></section></section></main>
 <script>
 const $=(id)=>document.getElementById(id),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 let images=[],kit=null,saving;
@@ -69,10 +71,11 @@ const thumb=(t,i,pics)=>{
   const f=(n,x)=>el("label",{className:"small",style:"margin:0"},n,x);return el("div",{className:"card"},pic,f("Words",text),el("div",{className:"row"},f("Highlighted word",accent),f("Design",layout)),sides,el("div",{className:"row"},again,dl))};
 const NAMES={title:"Title",list:"List",cards:"Cards",statement:"Big words",chain:"Diagram",hub:"Connected diagram",flow:"Control flow",code:"Code",chat:"Chat",compare:"Comparison",image:"Your image"};
 let mode="video",slug=null,timer,vdraft=null;
-const projects=()=>fetch("/projects").then(r=>r.json()).then(l=>{const v=$("proj").value;$("proj").replaceChildren(el("option",{value:"",textContent:"None"}),...l.map(p=>el("option",{value:p.id,textContent:p.name})));$("proj").value=v;$("proj").dataset.any=l.length?"1":"";$("projBox").hidden=mode==="video"||!l.length});
+const projects=()=>fetch("/projects").then(r=>r.json()).then(l=>{const v=$("proj").value;$("proj").replaceChildren(el("option",{value:"",textContent:"None"}),...l.map(p=>el("option",{value:p.id,textContent:p.name})));$("proj").value=v;$("proj").dataset.any=l.length?"1":"";$("projBox").hidden=mode==="video"||!l.length;
+  const f=l.filter(p=>p.url);$("lib").dataset.any=f.length?"1":"";$("lib").hidden=mode!=="video"||!f.length;$("items").replaceChildren(...f.map(p=>el("div",{className:"item"},el("div",{},p.name,el("p",{className:"hint",textContent:`${p.mb} MB, made ${new Date(p.made).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}`})),el("a",{className:"pick",textContent:"Watch",href:p.url,target:"_blank",ariaLabel:"Watch "+p.name}),el("a",{className:"pick",textContent:"Download",href:p.url,download:p.id+".mp4",ariaLabel:"Download "+p.name}))))});
 const setMode=(m)=>{mode=m;const v=m==="video";$("tabV").ariaSelected=v;$("tabK").ariaSelected=!v;$("vopts").hidden=!v;$("projBox").hidden=v||!$("proj").dataset.any;$("go").textContent=v?"Write the script":"Create title, description and thumbnails";
   $("refHint").textContent=v?"Links are read before writing.":"Links are read and listed in the description.";$("empty").textContent=v?"Your script will appear here first, so you can read and edit it before the video is made.":"Your titles, description and three thumbnails will appear here. Each one can be edited.";
-  $("vid").hidden=!v||!slug;$("kit").hidden=v||!kit;$("empty").hidden=v?!!slug:!!kit;say("")};
+  $("vid").hidden=!v||!slug;$("lib").hidden=!v||!$("lib").dataset.any;$("kit").hidden=v||!kit;$("empty").hidden=v?!!slug:!!kit;say("")};
 $("tabV").onclick=()=>setMode("video");$("tabK").onclick=()=>setMode("kit");
 const showScript=(d,made)=>{vdraft=d;$("vt").value=d.title;$("voice").value=d.voice;$("make").textContent=made?"Make it again":"Make the video";$("scenes").replaceChildren(...d.chapters.map((c,i)=>el("div",{className:"chap"},el("h3",{textContent:(d.chapters.length>1?`${i+1}. `:"")+c.title}),...c.scenes.map((s,k)=>el("label",{className:"scene small",style:"margin:0"},`${NAMES[s.visual.type]}: ${s.visual.heading}`,el("textarea",{rows:3,value:s.text,maxLength:1500}))))))};
 const poll=async()=>{clearTimeout(timer);if(!slug)return;let s;try{s=await post("/video/status",{slug})}catch(e){if(/not running/.test(e.message)){say(e.message,true);timer=setTimeout(poll,4000)}else{slug=null;localStorage.removeItem("slug");setMode(mode)}return}
