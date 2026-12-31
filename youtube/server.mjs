@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { askClaude, ICONS, links, remotion, root, run } from "./lib.mjs";
-import { routes as videoRoutes, serve, stopAll, videoInfo } from "./video.mjs";
+import { download, routes as videoRoutes, serve, stopAll, videoInfo } from "./video.mjs";
 const here = join(root, "youtube"), kits = join(root, "out", "youtube"), bundle = join(root, "out", "youtube-bundle");
 const PORT = Number(process.env.PORT ?? 4321), HOSTS = [`localhost:${PORT}`, `127.0.0.1:${PORT}`];
 mkdirSync(kits, { recursive: true });
@@ -73,7 +73,13 @@ createServer(async (req, res) => {
       return json(200, await routes[path](await body(req)));
     }
     if (path === "/") return send(200, "text/html; charset=utf-8", readFileSync(join(here, "index.html")));
-    if (path === "/projects") return json(200, series().map((id) => { const f = join(root, "projects", `${id}-full`, "SCRIPT.md"); return { id, name: existsSync(f) ? readFileSync(f, "utf8").split("\n")[0].replace(/^# /, "") : id, ...videoInfo(id) }; }).sort((a, b) => (b.made ?? 0) - (a.made ?? 0)));
+    if (path === "/projects") return json(200, series().map((id) => { const f = join(root, "projects", `${id}-full`, "SCRIPT.md"); return { id, name: existsSync(f) ? readFileSync(f, "utf8").split("\n")[0].replace(/^# /, "") : id, srt: existsSync(join(root, "out", `${id}-full.srt`)), ...videoInfo(id) }; }).sort((a, b) => (b.made ?? 0) - (a.made ?? 0)));
+    const d = path.match(/^\/download\/([a-z0-9-]+)\.mp4$/); if (d) {
+      if (!["same-origin", undefined].includes(req.headers["sec-fetch-site"])) return json(403, { error: "Forbidden" });
+      if (download(req, res, d[1])) return;
+    }
+    const t = path.match(/^\/subtitles\/([a-z0-9-]+)\.srt$/), srt = t && join(root, "out", `${t[1]}-full.srt`);
+    if (srt && existsSync(srt)) return send(200, "application/x-subrip; charset=utf-8", readFileSync(srt));
     const v = path.match(/^\/video\/([a-z0-9-]+)\.mp4$/); if (v && serve(req, res, v[1])) return;
     const m = path.match(/^\/files\/([a-z0-9-]+)\/(thumbnail-[123]\.png)$/);
     if (m && existsSync(join(kits, m[1], m[2]))) return send(200, "image/png", readFileSync(join(kits, m[1], m[2])));

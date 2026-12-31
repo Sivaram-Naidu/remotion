@@ -8,3 +8,4 @@ g=$(python3 -c "print(round(-15-($I),2))"); echo "loudness $I LUFS, gain $g dB"
 fin() { ffmpeg -v error -y -i "$1" -c:v copy -af "volume=${g}dB,aresample=192000,alimiter=limit=0.8:level=false:attack=5:release=80,aresample=48000" -c:a aac -b:a 192k -movflags +faststart "$2"; }
 fin "$F" "out/$s-full.mp4" & for i in $(seq 1 "$n"); do fin "out/raw/$s-$i.mkv" "out/$s-$i.mp4" & done; wait
 python3 voice/merge_srt.py "$s" "$n"
+rm -f "$L" "$F"; for i in $(seq 1 "$n"); do rm -f "out/raw/$s-$i.mkv"; done  # only needed while joining

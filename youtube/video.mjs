@@ -1,6 +1,7 @@
 // Video maker: topic -> script (you can edit it) -> narration -> animation -> one merged mp4. One job runs at a time.
-import { cpSync, createReadStream, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { cpSync, createReadStream, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { basename, dirname, join, relative } from "node:path";
 import { askClaude, ICONS, links, remotion, root, run, stop } from "./lib.mjs";
 const LENGTHS = { short: [1, 260, "about 2 minutes"], medium: [3, 270, "about 6 minutes"], long: [5, 330, "about 12 minutes"] };
 const VOICES = ["am_michael", "af_heart", "bm_george", "bf_emma"];
@@ -62,6 +63,8 @@ const script = ({ topic, description = "", references = "", length = "short", vo
   const dir = join(home(slug), "images"); mkdirSync(dir, { recursive: true });
   const names = images.slice(0, 4).map((src, i) => { const m = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(src); if (!m) throw new Error("Unsupported image."); const f = `image-${i + 1}.${m[1]}`; writeFileSync(join(dir, f), Buffer.from(m[2], "base64")); return f; });
   return begin(slug, "Writing the script", async (j) => {
+    // Fresh start: clear what is left of videos that were already downloaded.
+    for (const f of readdirSync(join(root, "out"))) { const old = f.match(/^([a-z0-9-]+)-youtube-chapters\.txt$/)?.[1]; if (old && old !== slug && !existsSync(video(old))) await forget({ slug: old }).catch((e) => console.error(e.message)); }
     const urls = links(references);
     const k = await askClaude({ system, schema, model: "opus", ms: 900000, track: j.track, cwd: dir, urls, tools: ["WebSearch", ...(names.length ? ["Read"] : [])],
       input: `Write a video of ${about}: exactly ${n} chapter${n > 1 ? "s" : ""}, about ${words} spoken words in each.${n > 1 ? " Each chapter continues from the one before." : ""}
@@ -108,9 +111,41 @@ const status = ({ slug }) => {
   if (job?.slug === slug && ["working", "error", "stopped"].includes(job.state)) return { slug, state: job.state, stage: job.stage, percent: job.percent, error: job.error, hasScript: existsSync(draft(slug)) };
   const d = load(slug), done = existsSync(video(slug)); return { slug, state: done ? "done" : "script", draft: d, url: done ? `/video/${slug}.mp4?${Math.round(statSync(video(slug)).mtimeMs)}` : null };
 };
+/** Moves files to the Trash together, in one named folder, so they can be put back. */
+const toTrash = async (slug, paths) => {
+  const found = paths.filter((p) => existsSync(p)); if (!found.length) return;
+  const box = join(mkdtempSync(join(root, "out", ".clear-")), `Video studio ${slug} ${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}`);
+  for (const p of found) { const to = join(box, relative(root, p)); mkdirSync(dirname(to), { recursive: true }); renameSync(p, to); }
+  if (existsSync("/usr/bin/trash")) await run("/usr/bin/trash", [box]); else renameSync(box, join(homedir(), ".Trash", basename(box)));
+  rmSync(dirname(box), { recursive: true, force: true });
+};
+const parts = (dir, slug, tail = "") => existsSync(join(root, dir)) ? readdirSync(join(root, dir)).filter((f) => f.startsWith(`${slug}-`) && new RegExp(`^\\d+${tail}$`).test(f.slice(slug.length + 1))).map((f) => join(root, dir, f)) : [];
+const marker = (slug) => join(home(slug), "made-here.json"), madeHere = (slug) => existsSync(draft(slug)) || existsSync(marker(slug));
+/** After a download: clears the video and its working files. Script, chapter times and subtitles (a few KB) stay for the Thumbnail tab. */
+const clear = async (slug) => {
+  if (job?.slug === slug && job.state === "working") return;
+  const mine = madeHere(slug); if (mine) writeFileSync(marker(slug), "{}");
+  await toTrash(slug, [video(slug), ...parts("out", slug, "\\.(mp4|srt)"), ...parts("out/raw", slug, "\\.mkv"), join(root, "out", "raw", `${slug}-full.mkv`), join(root, "out", "auto", slug), ...parts("public", slug),
+    ...(mine ? [draft(slug), join(home(slug), "images"), ...parts("projects", slug).map((d) => join(d, "timing.json"))] : [])]);
+};
+/** Clears the small text files too. Hand-made examples keep their source, which is shared through git. */
+const forget = async ({ slug }) => {
+  if (!/^[a-z0-9-]{1,60}$/.test(slug ?? "") || !existsSync(join(root, "out", `${slug}-youtube-chapters.txt`))) throw new Error("That video no longer exists.");
+  if (job?.slug === slug && job.state === "working") throw new Error("This video is still being made.");
+  const mine = madeHere(slug); await clear(slug);
+  await toTrash(slug, [join(root, "out", `${slug}-youtube-chapters.txt`), join(root, "out", `${slug}-full.srt`), ...(mine ? [home(slug), ...parts("projects", slug)] : [])]);
+  return { ok: true };
+};
+/** Sends the whole file once. Only a complete download started from this page clears the files. */
+export const download = (req, res, slug) => {
+  const f = video(slug); if (!existsSync(f)) return false;
+  res.writeHead(200, { "content-type": "video/mp4", "content-length": statSync(f).size, "content-disposition": `attachment; filename="${slug}.mp4"`, "accept-ranges": "none", "cache-control": "no-store" });
+  res.on("close", () => { if (res.writableFinished && req.headers["sec-fetch-site"] === "same-origin") clear(slug).catch((e) => console.error(`Could not clear ${slug}: ${e.message}`)); });
+  createReadStream(f).on("error", () => res.destroy()).pipe(res); return true;
+};
 const halt = () => { if (job?.state === "working") { job.state = "stopped"; job.track.forEach(stop); } return { ok: true }; };
 export const stopAll = halt;
-export const routes = { "/video/script": script, "/video/make": make, "/video/status": status, "/video/stop": halt, "/video/open": async ({ slug }) => { load(slug); await run("open", ["-R", video(slug)]); return { ok: true }; } };
+export const routes = { "/video/script": script, "/video/make": make, "/video/status": status, "/video/stop": halt, "/video/forget": forget, "/video/open": async ({ slug }) => { load(slug); await run("open", ["-R", video(slug)]); return { ok: true }; } };
 /** Link, size and date of a finished video, or nothing if its file is gone. */
 export const videoInfo = (slug) => { if (!existsSync(video(slug))) return {}; const s = statSync(video(slug)); return { url: `/video/${slug}.mp4?${Math.round(s.mtimeMs)}`, mb: Math.max(1, Math.round(s.size / 1e6)), made: s.mtimeMs }; };
 /** Sends the video in pieces, which Safari and seeking need. */
