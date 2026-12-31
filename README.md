@@ -35,7 +35,7 @@ This opens http://localhost:4321. You can also double-click `youtube/start.comma
 4. Click **Make the video**.
 5. Click **Make its title and thumbnail** for the YouTube text and three thumbnails.
 
-Videos wait in **Finished videos** until you download them. After a download finishes, the video and its working files move to the Trash; the script, chapter times and subtitles stay until you start the next video. Check facts and any code on screen before you publish.
+Videos wait in **Finished videos** until you download them. After a download finishes, the video and its working files move to the Trash; the script, chapter times and subtitles stay until you start the next video. **Remove** clears everything belonging to a video, including its thumbnails. Check facts and any code on screen before you publish.
 
 ## Or ask Claude Code
 

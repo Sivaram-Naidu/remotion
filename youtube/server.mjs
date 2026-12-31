@@ -41,6 +41,7 @@ const write = async ({ topic, description = "", references = "", project = "", i
   const full = [k.intro, info && info.chapters.split("\n").length >= 3 && `Chapters\n${info.chapters}`, k.body, urls.length && `References\n${urls.join("\n")}`, k.hashtags.map((h) => "#" + h.replace(/[^\p{L}\p{N}_]/gu, "")).join(" ")].filter(Boolean).join("\n\n");
   const id = `${topic.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "video"}-${new Date().toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "-")}`;
   mkdirSync(join(kits, id));
+  if (info) writeFileSync(join(kits, id, "project.txt"), project);
   let img = 0; const thumbnails = k.thumbnails.map((t) => ({ ...t, layout: t.layout === "photo" && !imageCount ? "bold" : t.layout, imageIndex: t.layout === "photo" && imageCount ? img++ % imageCount : 0 }));
   if (imageCount && !thumbnails.some((t) => t.layout === "photo")) thumbnails[2].layout = "photo";
   const kit = { id, titles: k.titles.map((t) => clean(t).slice(0, 100)), description: clean(full).slice(0, 5000), tags: k.tags.join(", ").slice(0, 500), thumbnails };

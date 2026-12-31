@@ -64,7 +64,7 @@ const script = ({ topic, description = "", references = "", length = "short", vo
   const names = images.slice(0, 4).map((src, i) => { const m = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(src); if (!m) throw new Error("Unsupported image."); const f = `image-${i + 1}.${m[1]}`; writeFileSync(join(dir, f), Buffer.from(m[2], "base64")); return f; });
   return begin(slug, "Writing the script", async (j) => {
     // Fresh start: clear what is left of videos that were already downloaded.
-    for (const f of readdirSync(join(root, "out"))) { const old = f.match(/^([a-z0-9-]+)-youtube-chapters\.txt$/)?.[1]; if (old && old !== slug && !existsSync(video(old))) await forget({ slug: old }).catch((e) => console.error(e.message)); }
+    for (const f of readdirSync(join(root, "out"))) { const old = f.match(/^([a-z0-9-]+)-youtube-chapters\.txt$/)?.[1]; if (old && old !== slug && !existsSync(video(old))) await forget({ slug: old, keepKits: true }).catch((e) => console.error(e.message)); }
     const urls = links(references);
     const k = await askClaude({ system, schema, model: "opus", ms: 900000, track: j.track, cwd: dir, urls, tools: ["WebSearch", ...(names.length ? ["Read"] : [])],
       input: `Write a video of ${about}: exactly ${n} chapter${n > 1 ? "s" : ""}, about ${words} spoken words in each.${n > 1 ? " Each chapter continues from the one before." : ""}
@@ -128,12 +128,16 @@ const clear = async (slug) => {
   await toTrash(slug, [video(slug), ...parts("out", slug, "\\.(mp4|srt)"), ...parts("out/raw", slug, "\\.mkv"), join(root, "out", "raw", `${slug}-full.mkv`), join(root, "out", "auto", slug), ...parts("public", slug),
     ...(mine ? [draft(slug), join(home(slug), "images"), ...parts("projects", slug).map((d) => join(d, "timing.json"))] : [])]);
 };
-/** Clears the small text files too. Hand-made examples keep their source, which is shared through git. */
-const forget = async ({ slug }) => {
-  if (!/^[a-z0-9-]{1,60}$/.test(slug ?? "") || !existsSync(join(root, "out", `${slug}-youtube-chapters.txt`))) throw new Error("That video no longer exists.");
-  if (job?.slug === slug && job.state === "working") throw new Error("This video is still being made.");
-  const mine = madeHere(slug); await clear(slug);
-  await toTrash(slug, [join(root, "out", `${slug}-youtube-chapters.txt`), join(root, "out", `${slug}-full.srt`), ...(mine ? [home(slug), ...parts("projects", slug)] : [])]);
+/** Titles, descriptions and thumbnails made for this video. */
+const kitsFor = (slug) => { const d = join(root, "out", "youtube"); return existsSync(d) ? readdirSync(d).map((k) => join(d, k)).filter((k) => existsSync(join(k, "project.txt")) && readFileSync(join(k, "project.txt"), "utf8") === slug) : []; };
+/** Remove button: everything that belongs to a video. Hand-made examples keep their source, which is shared through git. */
+const forget = async ({ slug, keepKits = false }) => {
+  if (!/^[a-z0-9-]{1,60}$/.test(slug ?? "") || !(existsSync(join(root, "out", `${slug}-youtube-chapters.txt`)) || existsSync(draft(slug)))) throw new Error("That video no longer exists.");
+  if (job?.slug === slug && job.state === "working") throw new Error("This video is still being made. Stop it first.");
+  const mine = madeHere(slug), diagrams = readdirSync(join(root, "out")).filter((f) => f.startsWith(`${slug}-diagram-`)).map((f) => join(root, "out", f));
+  await clear(slug);
+  await toTrash(slug, [join(root, "out", `${slug}-youtube-chapters.txt`), join(root, "out", `${slug}-full.srt`), ...(keepKits ? [] : [join(root, "out", `youtube-${slug}`), ...diagrams, ...kitsFor(slug)]), ...(mine ? [home(slug), ...parts("projects", slug)] : [])]);
+  if (job?.slug === slug) job = null;
   return { ok: true };
 };
 /** Sends the whole file once. Only a complete download started from this page clears the files. */
