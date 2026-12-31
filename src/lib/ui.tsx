@@ -1,18 +1,19 @@
 import type { LucideIcon } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { AbsoluteFill } from "remotion";
-import { c, mono, sans } from "./theme";
+import { c, mono } from "./theme";
 import { ease, useT } from "./timing";
 
 /** Shrinks long strings so they stay on one line. */
-export const fit = (text: ReactNode, size: number, width: number) => (typeof text === "string" ? Math.min(size, width / (text.length * 0.53)) : size);
-export const Backdrop = () => (
-  <AbsoluteFill style={{ backgroundColor: c.bg, backgroundImage: `radial-gradient(${c.line}66 1.6px, transparent 1.6px)`, backgroundSize: "48px 48px" }} />
-);
+export const fit = (text: ReactNode, size: number, width: number) => (typeof text === "string" ? Math.min(size, width / (text.length * 0.54)) : size);
+export const Backdrop = () => {
+  const l = `${c.line}55`, image = { dots: `radial-gradient(${c.line}66 1.6px, transparent 1.6px)`, grid: `linear-gradient(${l} 1px, transparent 1px), linear-gradient(90deg, ${l} 1px, transparent 1px)`, rows: `linear-gradient(${l} 1px, transparent 1px)`, none: "none" }[c.pattern];
+  return <AbsoluteFill style={{ backgroundColor: c.bg, backgroundImage: image, backgroundSize: c.pattern === "dots" ? "48px 48px" : "80px 80px" }} />;
+};
 /** Fades a scene in and out at its edges. */
 export const Scene = ({ length, children }: { length: number; children: ReactNode }) => {
   const t = useT();
-  return <AbsoluteFill style={{ fontFamily: sans, color: c.text, opacity: ease(t, 0, 0.5) * (1 - ease(t, length - 0.4, 0.4)) }}>{children}</AbsoluteFill>;
+  return <AbsoluteFill style={{ fontFamily: c.sans, color: c.text, opacity: ease(t, 0, 0.5) * (1 - ease(t, length - 0.4, 0.4)) }}>{children}</AbsoluteFill>;
 };
 export const Reveal = ({ at, children, style }: { at: number; children: ReactNode; style?: CSSProperties }) => {
   const p = ease(useT(), at, 0.9);

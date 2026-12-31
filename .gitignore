@@ -16,3 +16,4 @@ public/images/*
 # Your own videos stay on your computer; only the MCP example is shared
 projects/*
 !projects/mcp-*/
+projects/*-short/
