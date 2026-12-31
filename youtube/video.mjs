@@ -53,7 +53,7 @@ const recent = () => { try { return JSON.parse(readFileSync(memory, "utf8")); } 
 const remember = (x) => writeFileSync(memory, JSON.stringify([x, ...recent().filter((r) => r.slug !== x.slug)].slice(0, 12)));
 export const themeOf = (slug) => recent().find((r) => r.slug === slug)?.theme;
 /** The look that was used longest ago. */
-export const nextTheme = () => { const used = recent().map((r) => r.theme), age = (t) => { const k = used.indexOf(t); return k < 0 ? 99 : k; }; return [...THEMES].sort((a, b) => age(b) - age(a))[0]; };
+const nextTheme = () => { const used = recent().map((r) => r.theme), age = (t) => { const k = used.indexOf(t); return k < 0 ? 99 : k; }; return [...THEMES].sort((a, b) => age(b) - age(a))[0]; };
 
 /** Keeps every scene drawable, whatever was written. */
 const tidy = (v, { images = [], clips = [], take = "" }) => {
@@ -129,7 +129,7 @@ const script = ({ topic, description = "", references = "", take = "", length = 
   const dir = join(home(slug), "images"); mkdirSync(dir, { recursive: true });
   const names = images.slice(0, 4).map((src, i) => { const m = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(src); if (!m) throw new Error("Unsupported image."); const f = `image-${i + 1}.${m[1]}`; writeFileSync(join(dir, f), Buffer.from(m[2], "base64")); return f; });
   const recs = clips.slice(0, 2).map(({ id, seconds }, i) => { const from = join(uploads, String(id)); if (!/^[a-f0-9]{16}$/.test(id ?? "") || !existsSync(join(from, "clip.mp4"))) throw new Error("A screen recording is missing. Remove it and add it again."); cpSync(join(from, "clip.mp4"), join(dir, `clip-${i + 1}.mp4`)); cpSync(join(from, "sheet.jpg"), join(dir, `clip-${i + 1}.jpg`)); return { file: `clip-${i + 1}.mp4`, seconds: Number(seconds) || 10 }; });
-  take = String(take).trim(); if (!THEMES.includes(theme)) theme = nextTheme();
+  take = String(take).trim(); if (!THEMES.includes(theme)) theme = theme === "auto" ? nextTheme() : THEMES[0];
   return begin(slug, "Writing the script", async (j) => {
     // Fresh start: clear what is left of videos that were already downloaded.
     for (const f of readdirSync(join(root, "out"))) { const old = f.match(/^([a-z0-9-]+)-youtube-chapters\.txt$/)?.[1]; if (old && old !== slug && !existsSync(video(old)) && !existsSync(shortFile(old))) await forget({ slug: old, keepKits: true }).catch((e) => console.error(e.message)); }

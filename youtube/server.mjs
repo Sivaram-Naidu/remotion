@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { askClaude, ICONS, links, remotion, root, run, THEMES } from "./lib.mjs";
-import { download, nextTheme, routes as videoRoutes, serve, stopAll, themeOf, uploadClip, videoInfo } from "./video.mjs";
+import { download, routes as videoRoutes, serve, stopAll, themeOf, uploadClip, videoInfo } from "./video.mjs";
 const here = join(root, "youtube"), kits = join(root, "out", "youtube"), bundle = join(root, "out", "youtube-bundle");
 const PORT = Number(process.env.PORT ?? 4321), HOSTS = [`localhost:${PORT}`, `127.0.0.1:${PORT}`];
 mkdirSync(kits, { recursive: true });
@@ -42,11 +42,11 @@ const write = async ({ topic, description = "", references = "", project = "", i
   const id = `${topic.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "video"}-${new Date().toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "-")}`;
   mkdirSync(join(kits, id));
   if (info) writeFileSync(join(kits, id, "project.txt"), project);
-  // Different layouts, and different looks to choose from; the first matches the video.
+  // Different layouts, all in the look of the video.
   const usable = (t, l) => ({ photo: imageCount > 0, code: !!t.code?.trim(), steps: t.steps?.length > 1, strike: !!t.wrong?.trim() })[l] ?? true, used = new Set();
   for (const t of k.thumbnails) { if (!usable(t, t.layout) || (used.has(t.layout) && t.layout !== "photo")) t.layout = ["bold", "hub"].find((l) => !used.has(l)) ?? "bold"; used.add(t.layout); }
-  const first = THEMES.indexOf((info && (themeOf(project) ?? "midnight")) || nextTheme());
-  let img = 0; const thumbnails = k.thumbnails.map((t, i) => ({ ...t, theme: THEMES[(first + i) % THEMES.length], imageIndex: t.layout === "photo" && imageCount ? img++ % imageCount : 0 }));
+  const theme = (info && themeOf(project)) || THEMES[0];
+  let img = 0; const thumbnails = k.thumbnails.map((t) => ({ ...t, theme, imageIndex: t.layout === "photo" && imageCount ? img++ % imageCount : 0 }));
   if (imageCount && !thumbnails.some((t) => t.layout === "photo")) thumbnails[2].layout = "photo";
   const kit = { id, titles: k.titles.map((t) => clean(t).slice(0, 100)), description: clean(full).slice(0, 5000), tags: k.tags.join(", ").slice(0, 500), thumbnails };
   save({ id, title: kit.titles[0], description: kit.description, tags: kit.tags });

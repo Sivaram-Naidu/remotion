@@ -30,7 +30,7 @@ Setup installs Node, FFmpeg and uv if they are missing, then downloads the anima
 This opens http://localhost:4321. You can also double-click `youtube/start.command` in Finder. Keep the Terminal window open while you work.
 
 1. In the **Video** tab, enter a topic. Everything else is optional: a description, **your take** (your own opinion or experience), images, screen recordings and references.
-2. Choose a length, a voice and a look (or leave it on **Different each time**), then click **Write the script**.
+2. Choose a length, a voice and a look (the dark blue **Midnight** unless you change it), then click **Write the script**.
 3. The script is checked for you: a second fact check, a test run of any Python or JavaScript on screen, and a listen for words the voice gets wrong. Read it, accept or refuse the corrections, and edit what you like. Clear a scene to leave it out. **Check again** repeats the checks.
 4. Click **Make the video**.
 5. Click **Make its title and thumbnail** for the YouTube text and three thumbnails.
