@@ -1,0 +1,45 @@
+{
+ "id": "mcp-3",
+ "title": "Tools, resources, prompts",
+ "voice": "am_michael",
+ "speed": 0.97,
+ "gap": 0.75,
+ "scenes": [
+  {
+   "id": "title",
+   "text": "Chapter three. A server can offer three main things: tools, resources, and prompts. The difference comes down to one question. Who decides when they're used?"
+  },
+  {
+   "id": "tools",
+   "text": "Let's start with tools. A tool is an action, like creating an event, sending an email, or searching a database. The model decides when to call one, based on what you asked for."
+  },
+  {
+   "id": "anatomy",
+   "text": "Every tool has a name, a description, and a list of inputs. The model reads these to choose the right tool. So a clear description matters. If it's vague, the model has to guess."
+  },
+  {
+   "id": "resources",
+   "text": "Next, resources. A resource is information to read, such as a document, a log file, or a table layout. Here, the application decides what to include. For example, you might pick a file from a menu, and the app adds it to the conversation."
+  },
+  {
+   "id": "prompts",
+   "text": "Then there are prompts. A prompt is a ready-made template that you choose yourself. You might type, slash plan my week, and the server fills in a well-written set of instructions. You're in control of when it runs."
+  },
+  {
+   "id": "side",
+   "text": "Let's put them side by side. Tools are chosen by the model. Resources are chosen by the app. Prompts are chosen by you. If you remember only that, you've got it."
+  },
+  {
+   "id": "travel",
+   "text": "Imagine a travel server. Its tools could search flights, and book a hotel. Its resources could hold your itinerary, and a packing checklist. And a prompt called plan a trip could tie them all together."
+  },
+  {
+   "id": "discover",
+   "text": "How does the app know what's there? It asks. The client sends a list request, and the server answers with what it offers. Add a new tool to the server, and the app can discover it, with no new code in the app."
+  },
+  {
+   "id": "wrap",
+   "text": "Tools act, resources inform, and prompts guide. Now, let's see where a server can live."
+  }
+ ]
+}

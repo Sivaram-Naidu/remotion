@@ -1,0 +1,49 @@
+{
+ "id": "mcp-2",
+ "title": "Host, client, server",
+ "voice": "am_michael",
+ "speed": 0.97,
+ "gap": 0.75,
+ "scenes": [
+  {
+   "id": "title",
+   "text": "Chapter two. Every MCP setup has the same three parts: a host, a client, and a server."
+  },
+  {
+   "id": "host",
+   "text": "The host is the AI app you actually use. That might be a chat app on your desktop, or an assistant inside your code editor. It talks to you, it talks to the model, and it decides what's allowed."
+  },
+  {
+   "id": "client",
+   "text": "Inside the host lives the client. Its job is small and focused. It looks after the connection to one server. So if the host uses three servers, it runs three clients, one for each."
+  },
+  {
+   "id": "server",
+   "text": "The server is a small program that sits in front of something useful. One might wrap your files. Another might wrap a database, or a calendar. It knows how to do the real work, so the host doesn't have to."
+  },
+  {
+   "id": "restaurant",
+   "text": "Here's an easy way to remember it. Picture a restaurant. The host is the dining room, where you sit and order. The client is the waiter, who carries messages back and forth. And the server is the kitchen, where the work gets done."
+  },
+  {
+   "id": "model",
+   "text": "One thing surprises people. The model never calls a server directly. It only asks. The host reads that request, checks it, and passes it along through the client."
+  },
+  {
+   "id": "flow",
+   "text": "Let's follow one question all the way through. You ask, what's on Friday? The host sends your question to the model, along with a list of available tools. The model replies, please use the list events tool. The host checks with you if it needs to, and then sends the request to the server."
+  },
+  {
+   "id": "back",
+   "text": "The server looks up your calendar, and returns two events. The host hands that result to the model. And the model turns it into a friendly answer. You have a design review at ten, and a team lunch at one."
+  },
+  {
+   "id": "json",
+   "text": "Underneath, the messages are plain JSON. This one says, call the tool named list events, with the day set to Friday. It's readable, and almost any programming language can work with it."
+  },
+  {
+   "id": "wrap",
+   "text": "Host, client, server. The app, the connection, and the worker. Next, what can a server actually offer?"
+  }
+ ]
+}

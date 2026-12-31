@@ -1,0 +1,31 @@
+{
+  "name": "video-studio",
+  "version": "1.0.0",
+  "description": "Make narrated tech explainer videos, thumbnails and YouTube text on your own Mac",
+  "scripts": {
+    "start": "node youtube/server.mjs",
+    "setup": "./setup.sh",
+    "studio": "remotion studio src/index.ts",
+    "check": "tsc -p ."
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@remotion/cli": "^4.0.553",
+    "@remotion/google-fonts": "^4.0.553",
+    "@remotion/layout-utils": "4.0.553",
+    "@remotion/media": "^4.0.553",
+    "@remotion/transitions": "^4.0.553",
+    "lucide-react": "^1.98.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.553"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

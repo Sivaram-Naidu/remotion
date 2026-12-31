@@ -1,0 +1,11 @@
+import { Composition } from "remotion";
+import t1 from "../../projects/mcp-1/timing.json";
+import t2 from "../../projects/mcp-2/timing.json";
+import t3 from "../../projects/mcp-3/timing.json";
+import t4 from "../../projects/mcp-4/timing.json";
+import t5 from "../../projects/mcp-5/timing.json";
+import { Chapter, chapterSeconds } from "../lib/chapter";
+import { ch1 } from "./ch1"; import { ch2 } from "./ch2"; import { ch3 } from "./ch3"; import { ch4 } from "./ch4"; import { ch5 } from "./ch5";
+const all = [[t1, ch1], [t2, ch2], [t3, ch3], [t4, ch4], [t5, ch5]] as const;
+const comps = all.map(([timing, visuals], i) => { const id = `mcp-${i + 1}`; return { id, seconds: chapterSeconds(timing), C: () => <Chapter id={id} index={i + 1} timing={timing} visuals={visuals} /> }; });
+export const McpChapters = () => <>{comps.map((k) => <Composition key={k.id} id={k.id} component={k.C} fps={30} width={1920} height={1080} durationInFrames={Math.ceil(k.seconds * 30)} />)}</>;

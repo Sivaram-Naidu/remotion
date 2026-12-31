@@ -1,0 +1,57 @@
+{
+ "id": "mcp-5",
+ "title": "Build one, safely",
+ "voice": "am_michael",
+ "speed": 0.97,
+ "gap": 0.75,
+ "scenes": [
+  {
+   "id": "title",
+   "text": "Chapter five. Let's build a small calendar server in Python. It's about ten lines of code, and we'll go through it slowly."
+  },
+  {
+   "id": "code1",
+   "text": "First, we import the MCP server class, and give our server a name. Next comes a little sample data, with two events on Friday. A real server would read an actual calendar here."
+  },
+  {
+   "id": "code2",
+   "text": "Now, the important part. This line marks the function below it as a tool. The function takes a day, and returns the events. And this short sentence, in quotes, is the description the model reads."
+  },
+  {
+   "id": "code3",
+   "text": "The last line starts the server over standard I O. So this is a local server, the first kind we looked at."
+  },
+  {
+   "id": "connect",
+   "text": "To use it, we tell the app how to start it. In Claude Code, that's a single command. We give the server a name, calendar, followed by the command that runs it."
+  },
+  {
+   "id": "ask",
+   "text": "Now we ask, what's on Friday? The app finds our tool, runs it, and we get a real answer from our own code."
+  },
+  {
+   "id": "remote",
+   "text": "Want to make it remote? In our example, just one line changes. We switch the transport to streamable HTTP, and then host it at a web address. For real use, you'd also add HTTPS and signing in, because now other people can reach it."
+  },
+  {
+   "id": "safe",
+   "text": "Before you connect anything important, a few habits will keep you safe. Only install servers you trust, because a local server can run with the same access you have. Read the command before you approve it. Give each server only the permissions it needs. And approve actions yourself when they're hard to undo."
+  },
+  {
+   "id": "inject",
+   "text": "Also, remember that a tool can return text written by strangers, like an email or a web page. That text might contain hidden instructions. So treat it as information, not as orders, and review anything sensitive before it runs."
+  },
+  {
+   "id": "version",
+   "text": "One more tip. MCP is still growing. This video follows the July 2026 version, which simplified how connections start. If an older tutorial looks different, that's probably why."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. MCP is one shared language between AI apps and tools. A host runs clients, and each client talks to one server. Servers offer tools, resources, and prompts. And they can run locally, or remotely."
+  },
+  {
+   "id": "end",
+   "text": "Thank you for watching. Try building one small server of your own this week. It's the best way to make all of this click."
+  }
+ ]
+}

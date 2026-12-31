@@ -1,0 +1,18 @@
+node_modules/
+.venv/
+__pycache__/
+out/
+.DS_Store
+.env*
+.claude/settings.local.json
+# Installed by setup.sh
+.agents/
+.claude/skills/remotion-*
+# Sound and images made or added on each computer
+public/*
+!public/images/
+public/images/*
+!public/images/.gitkeep
+# Your own videos stay on your computer; only the MCP example is shared
+projects/*
+!projects/mcp-*/

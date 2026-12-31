@@ -1,0 +1,15 @@
+{
+  "id": "mcp-pilot",
+  "title": "MCP: Model Context Protocol",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "gap": 0.55,
+  "scenes": [
+    {"id": "hook", "text": "Your AI assistant can explain almost anything. But ask it what's in your calendar tomorrow, and it's stuck. It has the brain. It just doesn't have the connections."},
+    {"id": "problem", "text": "The old fix was custom code. One integration for every app, and every tool. Three apps and four tools? That's twelve separate integrations to build, and to maintain."},
+    {"id": "solution", "text": "The Model Context Protocol, or MCP, replaces that mess with one shared standard. Each app adds it just once. Each tool adds it just once. Twelve integrations become seven."},
+    {"id": "architecture", "text": "Here's how it works. The host is the app you use. Inside it, a client opens a connection to a server. And the server sits in front of the real thing: your files, your database, your calendar."},
+    {"id": "primitives", "text": "A server can offer three things. Tools, which are actions the model can take. Resources, which are data it can read. And prompts, which are ready-made templates you can pick."},
+    {"id": "outro", "text": "So, ask about tomorrow again. This time, the assistant calls a calendar tool, gets the answer, and tells you. One protocol. Any tool. That's MCP."}
+  ]
+}

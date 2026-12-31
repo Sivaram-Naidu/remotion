@@ -1,0 +1,932 @@
+{
+ "gap": 0.55,
+ "scenes": [
+  {
+   "id": "hook",
+   "file": "mcp-pilot/hook.wav",
+   "duration": 11.025,
+   "words": [
+    {
+     "text": "Your",
+     "start": 0.375,
+     "end": 0.6
+    },
+    {
+     "text": "AI",
+     "start": 0.6,
+     "end": 1.125
+    },
+    {
+     "text": "assistant",
+     "start": 1.125,
+     "end": 1.675
+    },
+    {
+     "text": "can",
+     "start": 1.675,
+     "end": 1.8
+    },
+    {
+     "text": "explain",
+     "start": 1.8,
+     "end": 2.438
+    },
+    {
+     "text": "almost",
+     "start": 2.438,
+     "end": 2.9
+    },
+    {
+     "text": "anything.",
+     "start": 2.9,
+     "end": 3.825
+    },
+    {
+     "text": "But",
+     "start": 3.925,
+     "end": 4.088
+    },
+    {
+     "text": "ask",
+     "start": 4.088,
+     "end": 4.388
+    },
+    {
+     "text": "it",
+     "start": 4.388,
+     "end": 4.475
+    },
+    {
+     "text": "what's",
+     "start": 4.475,
+     "end": 4.713
+    },
+    {
+     "text": "in",
+     "start": 4.713,
+     "end": 4.787
+    },
+    {
+     "text": "your",
+     "start": 4.787,
+     "end": 4.938
+    },
+    {
+     "text": "calendar",
+     "start": 4.938,
+     "end": 5.5
+    },
+    {
+     "text": "tomorrow,",
+     "start": 5.5,
+     "end": 6.05
+    },
+    {
+     "text": "and",
+     "start": 6.1,
+     "end": 6.213
+    },
+    {
+     "text": "it's",
+     "start": 6.213,
+     "end": 6.388
+    },
+    {
+     "text": "stuck.",
+     "start": 6.388,
+     "end": 7.15
+    },
+    {
+     "text": "It",
+     "start": 7.275,
+     "end": 7.425
+    },
+    {
+     "text": "has",
+     "start": 7.425,
+     "end": 7.725
+    },
+    {
+     "text": "the",
+     "start": 7.725,
+     "end": 7.862
+    },
+    {
+     "text": "brain.",
+     "start": 7.862,
+     "end": 8.625
+    },
+    {
+     "text": "It",
+     "start": 8.725,
+     "end": 8.875
+    },
+    {
+     "text": "just",
+     "start": 8.875,
+     "end": 9.1
+    },
+    {
+     "text": "doesn't",
+     "start": 9.1,
+     "end": 9.4
+    },
+    {
+     "text": "have",
+     "start": 9.4,
+     "end": 9.662
+    },
+    {
+     "text": "the",
+     "start": 9.662,
+     "end": 9.75
+    },
+    {
+     "text": "connections.",
+     "start": 9.75,
+     "end": 10.75
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "file": "mcp-pilot/problem.wav",
+   "duration": 12.3,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.35,
+     "end": 0.475
+    },
+    {
+     "text": "old",
+     "start": 0.475,
+     "end": 0.762
+    },
+    {
+     "text": "fix",
+     "start": 0.762,
+     "end": 1.075
+    },
+    {
+     "text": "was",
+     "start": 1.075,
+     "end": 1.262
+    },
+    {
+     "text": "custom",
+     "start": 1.262,
+     "end": 1.712
+    },
+    {
+     "text": "code.",
+     "start": 1.712,
+     "end": 2.525
+    },
+    {
+     "text": "One",
+     "start": 2.663,
+     "end": 2.888
+    },
+    {
+     "text": "integration",
+     "start": 2.888,
+     "end": 3.575
+    },
+    {
+     "text": "for",
+     "start": 3.575,
+     "end": 3.737
+    },
+    {
+     "text": "every",
+     "start": 3.737,
+     "end": 4.125
+    },
+    {
+     "text": "app,",
+     "start": 4.125,
+     "end": 4.45
+    },
+    {
+     "text": "and",
+     "start": 4.5,
+     "end": 4.638
+    },
+    {
+     "text": "every",
+     "start": 4.638,
+     "end": 5.025
+    },
+    {
+     "text": "tool.",
+     "start": 5.025,
+     "end": 5.75
+    },
+    {
+     "text": "Three",
+     "start": 5.9,
+     "end": 6.275
+    },
+    {
+     "text": "apps",
+     "start": 6.275,
+     "end": 6.675
+    },
+    {
+     "text": "and",
+     "start": 6.675,
+     "end": 6.825
+    },
+    {
+     "text": "four",
+     "start": 6.825,
+     "end": 7.138
+    },
+    {
+     "text": "tools?",
+     "start": 7.138,
+     "end": 8.0
+    },
+    {
+     "text": "That's",
+     "start": 8.137,
+     "end": 8.463
+    },
+    {
+     "text": "twelve",
+     "start": 8.463,
+     "end": 8.9
+    },
+    {
+     "text": "separate",
+     "start": 8.9,
+     "end": 9.262
+    },
+    {
+     "text": "integrations",
+     "start": 9.262,
+     "end": 10.0
+    },
+    {
+     "text": "to",
+     "start": 10.0,
+     "end": 10.137
+    },
+    {
+     "text": "build,",
+     "start": 10.137,
+     "end": 10.625
+    },
+    {
+     "text": "and",
+     "start": 10.7,
+     "end": 10.825
+    },
+    {
+     "text": "to",
+     "start": 10.825,
+     "end": 10.95
+    },
+    {
+     "text": "maintain.",
+     "start": 10.95,
+     "end": 12.025
+    }
+   ]
+  },
+  {
+   "id": "solution",
+   "file": "mcp-pilot/solution.wav",
+   "duration": 14.05,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.375,
+     "end": 0.487
+    },
+    {
+     "text": "Model",
+     "start": 0.487,
+     "end": 0.887
+    },
+    {
+     "text": "Context",
+     "start": 0.887,
+     "end": 1.475
+    },
+    {
+     "text": "Protocol,",
+     "start": 1.475,
+     "end": 2.125
+    },
+    {
+     "text": "or",
+     "start": 2.175,
+     "end": 2.4
+    },
+    {
+     "text": "MCP,",
+     "start": 2.4,
+     "end": 3.525
+    },
+    {
+     "text": "replaces",
+     "start": 3.65,
+     "end": 4.25
+    },
+    {
+     "text": "that",
+     "start": 4.25,
+     "end": 4.463
+    },
+    {
+     "text": "mess",
+     "start": 4.463,
+     "end": 4.8
+    },
+    {
+     "text": "with",
+     "start": 4.8,
+     "end": 4.987
+    },
+    {
+     "text": "one",
+     "start": 4.987,
+     "end": 5.275
+    },
+    {
+     "text": "shared",
+     "start": 5.275,
+     "end": 5.688
+    },
+    {
+     "text": "standard.",
+     "start": 5.688,
+     "end": 6.625
+    },
+    {
+     "text": "Each",
+     "start": 6.787,
+     "end": 7.125
+    },
+    {
+     "text": "app",
+     "start": 7.125,
+     "end": 7.475
+    },
+    {
+     "text": "adds",
+     "start": 7.475,
+     "end": 7.825
+    },
+    {
+     "text": "it",
+     "start": 7.825,
+     "end": 7.987
+    },
+    {
+     "text": "just",
+     "start": 7.987,
+     "end": 8.287
+    },
+    {
+     "text": "once.",
+     "start": 8.287,
+     "end": 9.025
+    },
+    {
+     "text": "Each",
+     "start": 9.162,
+     "end": 9.463
+    },
+    {
+     "text": "tool",
+     "start": 9.463,
+     "end": 9.85
+    },
+    {
+     "text": "adds",
+     "start": 9.85,
+     "end": 10.2
+    },
+    {
+     "text": "it",
+     "start": 10.2,
+     "end": 10.363
+    },
+    {
+     "text": "just",
+     "start": 10.363,
+     "end": 10.662
+    },
+    {
+     "text": "once.",
+     "start": 10.662,
+     "end": 11.375
+    },
+    {
+     "text": "Twelve",
+     "start": 11.512,
+     "end": 11.838
+    },
+    {
+     "text": "integrations",
+     "start": 11.838,
+     "end": 12.6
+    },
+    {
+     "text": "become",
+     "start": 12.6,
+     "end": 13.025
+    },
+    {
+     "text": "seven.",
+     "start": 13.025,
+     "end": 13.775
+    }
+   ]
+  },
+  {
+   "id": "architecture",
+   "file": "mcp-pilot/architecture.wav",
+   "duration": 13.2,
+   "words": [
+    {
+     "text": "Here's",
+     "start": 0.375,
+     "end": 0.65
+    },
+    {
+     "text": "how",
+     "start": 0.65,
+     "end": 0.85
+    },
+    {
+     "text": "it",
+     "start": 0.85,
+     "end": 1.0
+    },
+    {
+     "text": "works.",
+     "start": 1.0,
+     "end": 1.7
+    },
+    {
+     "text": "The",
+     "start": 1.812,
+     "end": 1.962
+    },
+    {
+     "text": "host",
+     "start": 1.962,
+     "end": 2.375
+    },
+    {
+     "text": "is",
+     "start": 2.375,
+     "end": 2.525
+    },
+    {
+     "text": "the",
+     "start": 2.525,
+     "end": 2.7
+    },
+    {
+     "text": "app",
+     "start": 2.7,
+     "end": 2.95
+    },
+    {
+     "text": "you",
+     "start": 2.95,
+     "end": 3.112
+    },
+    {
+     "text": "use.",
+     "start": 3.112,
+     "end": 3.9
+    },
+    {
+     "text": "Inside",
+     "start": 4.05,
+     "end": 4.65
+    },
+    {
+     "text": "it,",
+     "start": 4.65,
+     "end": 4.75
+    },
+    {
+     "text": "a",
+     "start": 4.8,
+     "end": 4.912
+    },
+    {
+     "text": "client",
+     "start": 4.912,
+     "end": 5.412
+    },
+    {
+     "text": "opens",
+     "start": 5.412,
+     "end": 5.763
+    },
+    {
+     "text": "a",
+     "start": 5.763,
+     "end": 5.825
+    },
+    {
+     "text": "connection",
+     "start": 5.825,
+     "end": 6.35
+    },
+    {
+     "text": "to",
+     "start": 6.35,
+     "end": 6.475
+    },
+    {
+     "text": "a",
+     "start": 6.475,
+     "end": 6.6
+    },
+    {
+     "text": "server.",
+     "start": 6.6,
+     "end": 7.375
+    },
+    {
+     "text": "And",
+     "start": 7.475,
+     "end": 7.612
+    },
+    {
+     "text": "the",
+     "start": 7.612,
+     "end": 7.725
+    },
+    {
+     "text": "server",
+     "start": 7.725,
+     "end": 8.162
+    },
+    {
+     "text": "sits",
+     "start": 8.162,
+     "end": 8.475
+    },
+    {
+     "text": "in",
+     "start": 8.475,
+     "end": 8.637
+    },
+    {
+     "text": "front",
+     "start": 8.637,
+     "end": 8.863
+    },
+    {
+     "text": "of",
+     "start": 8.863,
+     "end": 8.938
+    },
+    {
+     "text": "the",
+     "start": 8.938,
+     "end": 9.062
+    },
+    {
+     "text": "real",
+     "start": 9.062,
+     "end": 9.375
+    },
+    {
+     "text": "thing:",
+     "start": 9.375,
+     "end": 9.975
+    },
+    {
+     "text": "your",
+     "start": 10.1,
+     "end": 10.3
+    },
+    {
+     "text": "files,",
+     "start": 10.3,
+     "end": 10.85
+    },
+    {
+     "text": "your",
+     "start": 10.9,
+     "end": 11.088
+    },
+    {
+     "text": "database,",
+     "start": 11.088,
+     "end": 11.75
+    },
+    {
+     "text": "your",
+     "start": 11.8,
+     "end": 11.988
+    },
+    {
+     "text": "calendar.",
+     "start": 11.988,
+     "end": 12.925
+    }
+   ]
+  },
+  {
+   "id": "primitives",
+   "file": "mcp-pilot/primitives.wav",
+   "duration": 12.225,
+   "words": [
+    {
+     "text": "A",
+     "start": 0.4,
+     "end": 0.5
+    },
+    {
+     "text": "server",
+     "start": 0.5,
+     "end": 0.925
+    },
+    {
+     "text": "can",
+     "start": 0.925,
+     "end": 1.075
+    },
+    {
+     "text": "offer",
+     "start": 1.075,
+     "end": 1.425
+    },
+    {
+     "text": "three",
+     "start": 1.425,
+     "end": 1.738
+    },
+    {
+     "text": "things.",
+     "start": 1.738,
+     "end": 2.475
+    },
+    {
+     "text": "Tools,",
+     "start": 2.6,
+     "end": 3.325
+    },
+    {
+     "text": "which",
+     "start": 3.425,
+     "end": 3.625
+    },
+    {
+     "text": "are",
+     "start": 3.625,
+     "end": 3.8
+    },
+    {
+     "text": "actions",
+     "start": 3.8,
+     "end": 4.375
+    },
+    {
+     "text": "the",
+     "start": 4.375,
+     "end": 4.513
+    },
+    {
+     "text": "model",
+     "start": 4.513,
+     "end": 4.9
+    },
+    {
+     "text": "can",
+     "start": 4.9,
+     "end": 5.112
+    },
+    {
+     "text": "take.",
+     "start": 5.112,
+     "end": 5.825
+    },
+    {
+     "text": "Resources,",
+     "start": 6.0,
+     "end": 6.8
+    },
+    {
+     "text": "which",
+     "start": 6.838,
+     "end": 7.025
+    },
+    {
+     "text": "are",
+     "start": 7.025,
+     "end": 7.188
+    },
+    {
+     "text": "data",
+     "start": 7.188,
+     "end": 7.575
+    },
+    {
+     "text": "it",
+     "start": 7.575,
+     "end": 7.7
+    },
+    {
+     "text": "can",
+     "start": 7.7,
+     "end": 7.912
+    },
+    {
+     "text": "read.",
+     "start": 7.912,
+     "end": 8.65
+    },
+    {
+     "text": "And",
+     "start": 8.75,
+     "end": 8.912
+    },
+    {
+     "text": "prompts,",
+     "start": 8.912,
+     "end": 9.4
+    },
+    {
+     "text": "which",
+     "start": 9.438,
+     "end": 9.625
+    },
+    {
+     "text": "are",
+     "start": 9.625,
+     "end": 9.787
+    },
+    {
+     "text": "ready-made",
+     "start": 9.787,
+     "end": 10.438
+    },
+    {
+     "text": "templates",
+     "start": 10.438,
+     "end": 10.95
+    },
+    {
+     "text": "you",
+     "start": 10.95,
+     "end": 11.075
+    },
+    {
+     "text": "can",
+     "start": 11.075,
+     "end": 11.287
+    },
+    {
+     "text": "pick.",
+     "start": 11.287,
+     "end": 11.95
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "file": "mcp-pilot/outro.wav",
+   "duration": 10.875,
+   "words": [
+    {
+     "text": "So,",
+     "start": 0.4,
+     "end": 0.55
+    },
+    {
+     "text": "ask",
+     "start": 0.6,
+     "end": 0.838
+    },
+    {
+     "text": "about",
+     "start": 0.838,
+     "end": 1.075
+    },
+    {
+     "text": "tomorrow",
+     "start": 1.075,
+     "end": 1.55
+    },
+    {
+     "text": "again.",
+     "start": 1.55,
+     "end": 2.3
+    },
+    {
+     "text": "This",
+     "start": 2.438,
+     "end": 2.65
+    },
+    {
+     "text": "time,",
+     "start": 2.65,
+     "end": 2.95
+    },
+    {
+     "text": "the",
+     "start": 2.987,
+     "end": 3.125
+    },
+    {
+     "text": "assistant",
+     "start": 3.125,
+     "end": 3.65
+    },
+    {
+     "text": "calls",
+     "start": 3.65,
+     "end": 3.913
+    },
+    {
+     "text": "a",
+     "start": 3.913,
+     "end": 3.987
+    },
+    {
+     "text": "calendar",
+     "start": 3.987,
+     "end": 4.513
+    },
+    {
+     "text": "tool,",
+     "start": 4.513,
+     "end": 4.875
+    },
+    {
+     "text": "gets",
+     "start": 4.925,
+     "end": 5.162
+    },
+    {
+     "text": "the",
+     "start": 5.162,
+     "end": 5.312
+    },
+    {
+     "text": "answer,",
+     "start": 5.312,
+     "end": 5.75
+    },
+    {
+     "text": "and",
+     "start": 5.787,
+     "end": 5.9
+    },
+    {
+     "text": "tells",
+     "start": 5.9,
+     "end": 6.287
+    },
+    {
+     "text": "you.",
+     "start": 6.287,
+     "end": 6.725
+    },
+    {
+     "text": "One",
+     "start": 6.912,
+     "end": 7.175
+    },
+    {
+     "text": "protocol.",
+     "start": 7.175,
+     "end": 7.975
+    },
+    {
+     "text": "Any",
+     "start": 8.088,
+     "end": 8.387
+    },
+    {
+     "text": "tool.",
+     "start": 8.387,
+     "end": 8.9
+    },
+    {
+     "text": "That's",
+     "start": 8.988,
+     "end": 9.35
+    },
+    {
+     "text": "MCP.",
+     "start": 9.35,
+     "end": 10.6
+    }
+   ]
+  }
+ ]
+}

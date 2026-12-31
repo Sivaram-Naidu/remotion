@@ -1,0 +1,53 @@
+{
+ "id": "mcp-4",
+ "title": "Local and remote servers",
+ "voice": "am_michael",
+ "speed": 0.97,
+ "gap": 0.75,
+ "scenes": [
+  {
+   "id": "title",
+   "text": "Chapter four. An MCP server can live in two places. On your own computer, or out on the internet. Let's look at both, step by step."
+  },
+  {
+   "id": "local",
+   "text": "A local server runs on your PC, right beside the app. The app starts it for you, using a command such as NPX for JavaScript, or Python for a Python script. There's no website, and no network connection between them. The two programs talk through standard input and output, which is often shortened to standard I O."
+  },
+  {
+   "id": "lflow",
+   "text": "Here's the local control flow. Step one, you open the app, and it reads its configuration. Step two, it launches the server as a background process. Step three, the client asks which tools are available, and the server replies. Step four, you ask your question, and the model picks a tool."
+  },
+  {
+   "id": "lflow2",
+   "text": "Step five, the client writes a request to the server's input. Step six, the server does the work, perhaps reading a file on your computer. Step seven, it writes the result to its output, and you get your answer. When you close the app, the server stops too."
+  },
+  {
+   "id": "remote",
+   "text": "A remote server lives somewhere else, on a company's server, or in the cloud. There's nothing to install. You give the app a web address, and it connects over HTTPS, the same secure connection your browser uses. One remote server can help many people at once."
+  },
+  {
+   "id": "rflow",
+   "text": "When the data is private, the remote control flow has one extra part, signing in. Step one, the client sends a request to the web address. Step two, the server says, not yet, please sign in. Step three, your browser opens, and you approve access. Step four, the app receives a token, which is like a temporary key card."
+  },
+  {
+   "id": "rflow2",
+   "text": "Step five, the client sends its request again, this time with the token. Step six, the server checks the token, then calls the real service, such as your online calendar. Step seven, the result travels back over HTTPS, and the model writes your answer."
+  },
+  {
+   "id": "compare",
+   "text": "Side by side, the differences are clear. Local is started by your app, while remote is already running. Local talks over standard I O, while remote talks over HTTPS. And local usually serves one person, while remote can serve many."
+  },
+  {
+   "id": "choose",
+   "text": "So which should you choose? Go local when you need files or programs on your own machine, or when you're just experimenting. Go remote when a whole team needs the same server, or when the data already lives online."
+  },
+  {
+   "id": "same",
+   "text": "And here's the nice part. The tools, the resources, and the prompts work the same way in both. Mostly, it's the path between the client and the server that changes."
+  },
+  {
+   "id": "wrap",
+   "text": "Local is beside you. Remote is out in the cloud. In the last chapter, let's build one."
+  }
+ ]
+}

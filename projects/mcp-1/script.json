@@ -1,0 +1,49 @@
+{
+ "id": "mcp-1",
+ "title": "Why MCP exists",
+ "voice": "am_michael",
+ "speed": 0.97,
+ "gap": 0.75,
+ "scenes": [
+  {
+   "id": "title",
+   "text": "Welcome. In this video, we'll learn the Model Context Protocol, or MCP, from the ground up. We'll take it one step at a time, and you don't need any background in AI."
+  },
+  {
+   "id": "roadmap",
+   "text": "There are five short chapters. First, why MCP exists. Then, the three parts of every setup. Next, what a server can offer. After that, local and remote servers. And finally, we'll build one together."
+  },
+  {
+   "id": "hook",
+   "text": "Let's start with a familiar situation. You ask an AI assistant to explain something, and it answers beautifully. Then you ask, what's on my calendar this Friday? And it has to say, sorry, I can't see that."
+  },
+  {
+   "id": "why",
+   "text": "The reason is simple. A language model knows what it learned in training, plus whatever is in the conversation. Your calendar, your files, and your company's database are all outside that circle."
+  },
+  {
+   "id": "custom",
+   "text": "Developers solved this by writing custom integrations. To connect a chat app to your files, somebody wrote code just for that pair. To connect the same app to a database, somebody wrote more."
+  },
+  {
+   "id": "twelve",
+   "text": "Now picture three apps and four tools. Every app needs its own link to every tool. That's twelve integrations, and each one can break on its own."
+  },
+  {
+   "id": "shared",
+   "text": "The Model Context Protocol takes a different approach. It defines one shared way for apps and tools to talk. Each app adds it just once. Each tool adds it just once. Twelve integrations become seven."
+  },
+  {
+   "id": "usb",
+   "text": "If that sounds familiar, think of USB. Before it, printers, keyboards, and cameras often needed different plugs. Afterwards, one kind of port worked for all of them. MCP does a similar job for AI apps."
+  },
+  {
+   "id": "open",
+   "text": "MCP is an open standard. Anthropic introduced it in late 2024, and today it's supported by many AI apps, including ones from competing companies. So a server you write once can work in lots of places."
+  },
+  {
+   "id": "wrap",
+   "text": "So that's the why. MCP gives AI apps one common way to reach the outside world. Next, let's look at the parts that make it work."
+  }
+ ]
+}

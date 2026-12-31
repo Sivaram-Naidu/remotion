@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video studio</title>
+<style>
+:root{color-scheme:dark;--bg:#11151d;--panel:#1b212d;--line:#364052;--text:#f4f0e6;--dim:#a3adbd;--accent:#ffb84d;--bad:#ff9382}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{display:grid;grid-template-columns:380px minmax(0,1fr);min-height:100vh}
+form{padding:32px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:20px}
+h1{font-size:26px;line-height:1.2;margin:0;letter-spacing:-.02em}h2{font-size:19px;margin:0}
+label,.lab{display:block;font-weight:600;margin-bottom:6px}.hint{color:var(--dim);font-size:14px;margin:4px 0 0}label span,.lab span{color:var(--dim);font-weight:400}
+input[type=text],textarea,select{width:100%;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}textarea{resize:vertical;display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,.pick{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 14px;cursor:pointer}button:hover,.pick:hover{border-color:var(--dim)}
+button.go{background:var(--accent);border-color:var(--accent);color:#1b1405;padding:13px}button:disabled{opacity:.55;cursor:default}
+.pick{display:block;text-align:center;border-style:dashed}.pick:focus-within{outline:2px solid var(--accent)}.pick input{position:absolute;opacity:0;width:1px;height:1px}
+#imgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#imgs div{position:relative}#imgs img{width:72px;height:54px;object-fit:cover;border-radius:6px;display:block}#imgs button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;padding:0;border-radius:13px;line-height:1}
+#out{padding:32px;min-width:0}#empty{color:var(--dim);max-width:46ch;margin:18vh auto 0;text-align:center}#kit{display:grid;gap:38px;max-width:1180px}[hidden]{display:none!important}
+#status{color:var(--dim);margin:0}#status.bad{color:var(--bad)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}.card{display:grid;gap:10px;align-content:start}
+.pic{aspect-ratio:16/9;background:var(--panel);border-radius:10px;overflow:hidden;display:grid;place-items:center;color:var(--dim);text-align:center}.pic img{width:100%;height:100%;display:block}.busy img{opacity:.35}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.row a{color:inherit;text-decoration:none;text-align:center}.small{font-size:14px;color:var(--dim)}
+.title{display:flex;gap:12px;align-items:center;padding:6px 0}.title input[type=radio]{accent-color:var(--accent);width:18px;height:18px;flex:none}.title .n{color:var(--dim);font-size:14px;width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px}.tabs button{border:0;background:none;color:var(--dim);padding:8px}.tabs [aria-selected=true]{background:var(--line);color:var(--text)}
+#vid{max-width:900px;display:grid;gap:26px}video{width:100%;border-radius:10px;background:#000;display:block}progress{width:100%;height:10px;accent-color:var(--accent)}
+.chap{display:grid;gap:14px}.chap h3{margin:14px 0 0;font-size:17px}.scene textarea{margin-top:4px;font-weight:400;font-size:16px;color:var(--text)}.btns{display:flex;gap:10px;flex-wrap:wrap}.btns a{text-decoration:none;color:inherit}
+@media(max-width:900px){main{grid-template-columns:1fr}form{border-right:0;border-bottom:1px solid var(--line)}#empty{margin-top:24px}}
+</style></head><body><main>
+<form id="f"><h1>Video studio</h1>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="tabV" aria-selected="true">Video</button><button type="button" role="tab" id="tabK" aria-selected="false">Thumbnail</button></div>
+<div><label for="topic">Topic name</label><input type="text" id="topic" required maxlength="150" placeholder="MCP, Model Context Protocol"></div>
+<div><label for="desc">Description <span>(optional)</span></label><textarea id="desc" rows="5" maxlength="6000" placeholder="What the video covers and who it is for"></textarea></div>
+<div id="vopts" class="row"><div><label for="len">Length</label><select id="len"><option value="short">About 2 minutes</option><option value="medium">About 6 minutes</option><option value="long">About 12 minutes</option></select></div>
+<div><label for="voice">Voice</label><select id="voice"><option value="am_michael">Michael, US</option><option value="af_heart">Heart, US</option><option value="bm_george">George, UK</option><option value="bf_emma">Emma, UK</option></select></div></div>
+<div id="projBox" hidden><label for="proj">Finished video <span>(optional)</span></label><select id="proj"><option value="">None</option></select><p class="hint">Uses its script and adds its chapter times.</p></div>
+<div><div class="lab">Images <span>(optional, up to 4)</span></div><label class="pick">Choose images<input type="file" id="files" accept="image/*" multiple></label><div id="imgs"></div></div>
+<div><label for="refs">References <span>(optional)</span></label><textarea id="refs" rows="3" maxlength="6000" placeholder="Links or notes"></textarea><p class="hint" id="refHint"></p></div>
+<button class="go" id="go"></button><p id="status" role="status"></p></form>
+<section id="out"><p id="empty"></p>
+<div id="vid" hidden>
+<section id="work" hidden><div class="head"><h2 id="stage"></h2><button type="button" id="stop">Stop</button></div><progress id="bar" max="100"></progress><p class="hint" id="workHint"></p></section>
+<section id="done" hidden><div class="head"><h2 id="doneTitle"></h2></div><video id="player" controls playsinline></video><div class="btns" style="margin-top:14px"><a class="pick" id="dl" style="border-style:solid">Download video</a><button type="button" id="vopen">Show in Finder</button><button type="button" id="toKit">Make its title and thumbnail</button></div></section>
+<section id="script" hidden><div class="head"><h2>Script</h2><button type="button" class="go" id="make"></button></div><p class="hint" style="margin-bottom:14px">Change any narration you like. Clear a scene to leave it out. Check facts and any code before you publish.</p><label for="vt">Video title</label><input type="text" id="vt" maxlength="120"><div id="scenes"></div></section></div>
+<div id="kit" hidden>
+<section><div class="head"><h2>Thumbnails</h2><button type="button" id="open">Show files in Finder</button></div><div class="thumbs" id="thumbs"></div></section>
+<section><div class="head"><h2>Title</h2><button type="button" data-copy="title">Copy title</button></div><div id="titles"></div></section>
+<section><div class="head"><h2><label for="d" style="margin:0">Description</label></h2><button type="button" data-copy="d">Copy description</button></div><textarea id="d" rows="20" maxlength="5000"></textarea></section>
+<section><div class="head"><h2><label for="tags" style="margin:0">Tags</label></h2><button type="button" data-copy="tags">Copy tags</button></div><textarea id="tags" rows="3" maxlength="500"></textarea></section>
+</div></section></main>
+<script>
+const $=(id)=>document.getElementById(id),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+let images=[],kit=null,saving;
+const post=async(u,b)=>{let r;try{r=await fetch(u,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)})}catch{throw new Error("The app is not running. Open start.command again.")}const j=await r.json();if(!r.ok)throw new Error(j.error);return j};
+const say=(t,bad)=>{$("status").textContent=t;$("status").className=bad?"bad":""};
+const shrink=async(file)=>{const b=await createImageBitmap(file),s=Math.min(1,1400/Math.max(b.width,b.height)),c=el("canvas",{width:Math.round(b.width*s),height:Math.round(b.height*s)});c.getContext("2d").drawImage(b,0,0,c.width,c.height);return c.toDataURL("image/webp",.92)};
+const showImages=()=>$("imgs").replaceChildren(...images.map((s,i)=>el("div",{},el("img",{src:s,alt:"Image "+(i+1)}),el("button",{type:"button",textContent:"×",ariaLabel:"Remove image "+(i+1),onclick(){images.splice(i,1);showImages()}}))));
+$("files").onchange=async(e)=>{for(const f of e.target.files){if(images.length>=4){say("You can add up to 4 images.",true);break}try{images.push(await shrink(f))}catch{say(f.name+" could not be read as an image.",true)}}e.target.value="";showImages()};
+const title=()=>{const i=[...document.getElementsByName("t")].findIndex(r=>r.checked);return $("titles").querySelectorAll("input[type=text]")[i].value};
+const save=()=>{clearTimeout(saving);saving=setTimeout(()=>post("/save",{id:kit.id,title:title(),description:$("d").value,tags:$("tags").value}).catch(e=>say(e.message,true)),500)};
+$("d").oninput=$("tags").oninput=save;
+const thumb=(t,i,pics)=>{
+  const pic=el("div",{className:"pic"}),text=el("textarea",{rows:3,value:t.headline,maxLength:60,ariaLabel:"Thumbnail words"}),accent=el("input",{type:"text",value:t.accent,maxLength:30,ariaLabel:"Highlighted word"}),
+  layout=el("select",{ariaLabel:"Layout"},...[["hub","Connected icons"],["versus","Two sides"],["bold","Big words"],...pics.map((_,k)=>["photo:"+k,"Image "+(k+1)])].map(([v,n])=>el("option",{value:v,textContent:n}))),
+  again=el("button",{type:"button",textContent:"Update"}),dl=el("a",{className:"pick",textContent:"Download",download:`thumbnail-${i+1}.png`,style:"border-style:solid"});
+  layout.value=t.layout==="photo"?"photo:"+t.imageIndex:t.layout;
+  const l=el("input",{type:"text",value:t.left.label,maxLength:16,ariaLabel:"Left side"}),r=el("input",{type:"text",value:t.right.label,maxLength:16,ariaLabel:"Right side"}),sides=el("div",{className:"row"},l,r);
+  const sync=()=>sides.hidden=layout.value!=="versus";sync();
+  const draw=async()=>{again.disabled=true;pic.classList.add("busy");if(!pic.querySelector("img"))pic.textContent="Drawing…";try{const [lay,k]=layout.value.split(":");const{url}=await post("/render",{id:kit.id,n:i+1,props:{layout:lay,headline:text.value,accent:accent.value,icon:t.icon,around:t.around,left:{...t.left,label:l.value},right:{...t.right,label:r.value},...(lay==="photo"?{image:pics[k]}:{})}});const im=el("img",{src:url,alt:"Thumbnail: "+text.value.replace(/\n/g," ")});await im.decode();pic.replaceChildren(im);dl.href=url}catch(e){pic.textContent=e.message}pic.classList.remove("busy");again.disabled=false};
+  layout.onchange=()=>{sync();draw()};again.onclick=draw;draw();
+  const f=(n,x)=>el("label",{className:"small",style:"margin:0"},n,x);return el("div",{className:"card"},pic,f("Words",text),el("div",{className:"row"},f("Highlighted word",accent),f("Design",layout)),sides,el("div",{className:"row"},again,dl))};
+const NAMES={title:"Title",list:"List",cards:"Cards",statement:"Big words",chain:"Diagram",hub:"Connected diagram",flow:"Control flow",code:"Code",chat:"Chat",compare:"Comparison",image:"Your image"};
+let mode="video",slug=null,timer,vdraft=null;
+const projects=()=>fetch("/projects").then(r=>r.json()).then(l=>{const v=$("proj").value;$("proj").replaceChildren(el("option",{value:"",textContent:"None"}),...l.map(p=>el("option",{value:p.id,textContent:p.name})));$("proj").value=v;$("proj").dataset.any=l.length?"1":"";$("projBox").hidden=mode==="video"||!l.length});
+const setMode=(m)=>{mode=m;const v=m==="video";$("tabV").ariaSelected=v;$("tabK").ariaSelected=!v;$("vopts").hidden=!v;$("projBox").hidden=v||!$("proj").dataset.any;$("go").textContent=v?"Write the script":"Create title, description and thumbnails";
+  $("refHint").textContent=v?"Links are read before writing.":"Links are read and listed in the description.";$("empty").textContent=v?"Your script will appear here first, so you can read and edit it before the video is made.":"Your titles, description and three thumbnails will appear here. Each one can be edited.";
+  $("vid").hidden=!v||!slug;$("kit").hidden=v||!kit;$("empty").hidden=v?!!slug:!!kit;say("")};
+$("tabV").onclick=()=>setMode("video");$("tabK").onclick=()=>setMode("kit");
+const showScript=(d,made)=>{vdraft=d;$("vt").value=d.title;$("voice").value=d.voice;$("make").textContent=made?"Make it again":"Make the video";$("scenes").replaceChildren(...d.chapters.map((c,i)=>el("div",{className:"chap"},el("h3",{textContent:(d.chapters.length>1?`${i+1}. `:"")+c.title}),...c.scenes.map((s,k)=>el("label",{className:"scene small",style:"margin:0"},`${NAMES[s.visual.type]}: ${s.visual.heading}`,el("textarea",{rows:3,value:s.text,maxLength:1500}))))))};
+const poll=async()=>{clearTimeout(timer);if(!slug)return;let s;try{s=await post("/video/status",{slug})}catch(e){if(/not running/.test(e.message)){say(e.message,true);timer=setTimeout(poll,4000)}else{slug=null;localStorage.removeItem("slug");setMode(mode)}return}
+  const w=s.state==="working";$("work").hidden=!w;$("done").hidden=s.state!=="done";$("go").disabled=w&&mode==="video";
+  if(w){$("script").hidden=true;$("stage").textContent=s.stage;const writing=s.stage==="Writing the script";if(writing)$("bar").removeAttribute("value");else $("bar").value=s.percent;$("workHint").textContent=writing?"Claude is checking facts and writing. This usually takes a few minutes.":`${s.percent}% done. You can close this page and come back, but keep the app running.`;timer=setTimeout(poll,1500);return}
+  if(s.state==="error"||s.state==="stopped"){if(mode==="video")say(s.state==="error"?s.error:"Stopped.",s.state==="error");if(s.hasScript&&vdraft)$("script").hidden=false;else{slug=null;localStorage.removeItem("slug");$("vid").hidden=true;$("empty").hidden=mode!=="video"}return}
+  showScript(s.draft,s.state==="done");$("script").hidden=false;if(s.url){$("doneTitle").textContent=s.draft.title;$("player").src=s.url;$("dl").href=s.url;$("dl").download=slug+".mp4";projects()}};
+const follow=(x)=>{slug=x;localStorage.setItem("slug",x);$("vid").hidden=false;$("empty").hidden=true;$("done").hidden=true;poll()};
+$("make").onclick=async()=>{try{say("");$("player").pause();const texts=vdraft.chapters.map((c,i)=>[...$("scenes").children[i].querySelectorAll("textarea")].map(t=>t.value));await post("/video/make",{slug,title:$("vt").value,voice:$("voice").value,texts});follow(slug);scrollTo(0,0)}catch(e){say(e.message,true)}};
+$("stop").onclick=()=>post("/video/stop",{}).then(poll).catch(e=>say(e.message,true));$("vopen").onclick=()=>post("/video/open",{slug}).catch(e=>say(e.message,true));
+$("toKit").onclick=async()=>{await projects();$("topic").value=vdraft.title;$("proj").value=slug;setMode("kit");$("f").requestSubmit()};
+const startVideo=async()=>{$("go").disabled=true;say("");try{const r=await post("/video/script",{topic:$("topic").value,description:$("desc").value,references:$("refs").value,length:$("len").value,voice:$("voice").value,images});vdraft=null;follow(r.slug)}catch(e){say(e.message,true);$("go").disabled=false}};
+$("f").onsubmit=async(e)=>{e.preventDefault();if(mode==="video")return startVideo();$("go").disabled=true;say("Writing titles and description. This can take up to a minute.");
+  try{const pics=[...images];kit=await post("/write",{topic:$("topic").value,description:$("desc").value,references:$("refs").value,project:$("proj").value,imageCount:pics.length});
+    $("titles").replaceChildren(...kit.titles.map((t,i)=>{const n=el("span",{className:"n",textContent:t.length}),x=el("input",{type:"text",value:t,maxLength:100,ariaLabel:"Title "+(i+1),oninput(){n.textContent=x.value.length;save()}});return el("div",{className:"title"},el("input",{type:"radio",name:"t",checked:!i,ariaLabel:"Use title "+(i+1),onchange:save}),x,n)}));
+    $("d").value=kit.description;$("tags").value=kit.tags;$("empty").hidden=true;$("kit").hidden=false;$("thumbs").replaceChildren(...kit.thumbnails.map((t,i)=>thumb(t,i,pics)));say("Done. Edits save automatically.");if(innerWidth<900)$("kit").scrollIntoView()}
+  catch(err){say(err.message,true)}$("go").disabled=false};
+$("open").onclick=()=>post("/open",{id:kit.id}).catch(e=>say(e.message,true));
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const k=b.dataset.copy,o=b.textContent;await navigator.clipboard.writeText(k==="title"?title():$(k).value);b.textContent="Copied";setTimeout(()=>b.textContent=o,1400)});
+setMode("video");projects();if(localStorage.getItem("slug"))follow(localStorage.getItem("slug"));
+</script></body></html>
